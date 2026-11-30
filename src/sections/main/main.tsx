@@ -2,15 +2,15 @@
 
 import { useState } from 'react';
 
-import useProducts from '@/hooks/products/useProducts';
+import { useProducts } from '@/hooks/products/useProducts';
 
 import useStore from '@/store/store';
 
 import { transformImageLink } from '@/utils/supabase/transformImageLink';
 
-import Container from '@/components/container';
-import TransitionView from '@/components/transitionView';
-import Spinner from '@/components/spinner';
+import { Container } from '@/components/container';
+import { TransitionView } from '@/components/transitionView';
+import { Spinner } from '@/components/spinner';
 import Filter from '@/sections/main/filter';
 import Product from '@/components/main/product';
 

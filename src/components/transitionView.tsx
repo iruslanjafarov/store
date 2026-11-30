@@ -28,7 +28,7 @@ interface ITransitionView {
  * @returns {JSX.Element} Компонент анимированной обёртки
  */
 
-const TransitionView = ({
+export const TransitionView = ({
 	children,
 	index,
 	className,
@@ -56,5 +56,3 @@ const TransitionView = ({
 		</motion.div>
 	);
 };
-
-export default TransitionView;

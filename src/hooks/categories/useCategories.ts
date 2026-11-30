@@ -11,7 +11,7 @@ import useStore from '@/store/store';
  * @returns Объект с полем `loading`, указывающим на процесс загрузки.
  */
 
-const useCategories = () => {
+export const useCategories = () => {
 	const [loading, setLoading] = useState<boolean>(true);
 
 	const { setCategories } = useStore();
@@ -37,5 +37,3 @@ const useCategories = () => {
 
 	return { loading };
 };
-
-export default useCategories;

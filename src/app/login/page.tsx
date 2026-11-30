@@ -7,7 +7,7 @@ import { auth } from '@/utils/supabase/auth';
 import { LoginSchema, loginSchema } from '@/schemas/auth';
 
 import { Input } from '@/components/input';
-import Button from '@/components/button';
+import { Button } from '@/components/button';
 import { zodResolver } from '@hookform/resolvers/zod';
 
 /**

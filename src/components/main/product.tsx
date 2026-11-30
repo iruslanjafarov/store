@@ -3,7 +3,7 @@ import Image from 'next/image';
 
 import { IProduct } from '@/types/product';
 
-import Button from '@/components/button';
+import { Button } from '@/components/button';
 
 /**
  * Карточка товара с изображением, названием, ценой и кнопками покупки.

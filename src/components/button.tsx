@@ -7,7 +7,7 @@ import { ComponentProps } from 'react';
  * @returns {JSX.Element} Компонент кнопки
  */
 
-const Button = ({
+export const Button = ({
 	children,
 	onClick,
 	className,
@@ -23,5 +23,3 @@ const Button = ({
 		</button>
 	);
 };
-
-export default Button;

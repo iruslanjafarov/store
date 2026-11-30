@@ -5,10 +5,8 @@
  * @returns Компонент спиннера для отображения во время загрузки.
  */
 
-const Spinner = () => {
+export const Spinner = () => {
 	return (
 		<div className='w-16 h-16 border-4 border-t-white border-r-white rounded-full animate-spin' />
 	);
 };
-
-export default Spinner;

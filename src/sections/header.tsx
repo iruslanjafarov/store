@@ -3,8 +3,8 @@
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 
-import Container from '@/components/container';
-import Icon from '@/components/icon';
+import { Container } from '@/components/container';
+import { Icon } from '@/components/icon';
 
 /**
  * Шапка.

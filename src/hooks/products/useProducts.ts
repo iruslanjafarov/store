@@ -12,7 +12,7 @@ import useStore from '@/store/store';
  * @returns Объект с полем `loading`, указывающим на процесс загрузки.
  */
 
-const useProducts = () => {
+export const useProducts = () => {
 	const searchParams = useSearchParams();
 
 	const [loading, setLoading] = useState<boolean>(true);
@@ -52,5 +52,3 @@ const useProducts = () => {
 
 	return { loading };
 };
-
-export default useProducts;

@@ -17,8 +17,8 @@ const icons = {
  */
 
 interface IconProps {
-  name: keyof typeof icons;
-  onClick?: () => void;
+	name: keyof typeof icons;
+	onClick?: () => void;
 	className?: string;
 }
 
@@ -29,10 +29,8 @@ interface IconProps {
  * @returns {JSX.Element} Компонент иконки.
  */
 
-const Icon = ({ name, onClick, className }: IconProps) => {
+export const Icon = ({ name, onClick, className }: IconProps) => {
 	const Icon = icons[name];
 
 	return <Icon onClick={onClick} className={className} />;
 };
-
-export default Icon;
