@@ -2,17 +2,28 @@ import Bag from '@/assets/icons/bag.svg';
 import User from '@/assets/icons/user.svg';
 import Check from '@/assets/icons/check.svg';
 
+import AppleLogo from '@/assets/footer/apple.svg';
+import GooglePayLogo from '@/assets/footer/google.svg';
+import MirLogo from '@/assets/footer/mir.svg';
+import VisaLogo from '@/assets/footer/visa.svg';
+import MasterCardLogo from '@/assets/footer/mastercard.svg';
+
 const icons = {
 	bag: Bag,
 	user: User,
 	check: Check,
+	apple: AppleLogo,
+	google: GooglePayLogo,
+	mir: MirLogo,
+	visa: VisaLogo,
+	mastercard: MasterCardLogo,
 };
 
 /**
  * Свойства компонента Icon.
  *
- * @property {'bag' | 'user'} name - Название иконки.
- * @property {() => void} [onClick] - Обработчик нажатия на иконку
+ * @property {'bag' | 'user' | 'check' | 'apple' | 'google' | 'mir' | 'visa' | 'mastercard'} name - Название иконки.
+ * @property {() => void} [onClick] - Обработчик нажатия на иконку.
  * @property {string} [className] - Дополнительные CSS-классы.
  */
 

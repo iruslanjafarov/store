@@ -33,7 +33,7 @@ const Detail = () => {
 	const { product } = useStore();
 
 	return (
-		<main className='flex w-full min-h-[calc(100vh-4rem)]'>
+		<section className='flex w-full min-h-[calc(100vh-4rem)]'>
 			<Container className='max-w-250! flex flex-col flex-1 w-full justify-between items-center'>
 				{loading ? (
 					<div className='w-full h-full flex justify-center items-center'>
@@ -64,7 +64,7 @@ const Detail = () => {
 					</TransitionView>
 				)}
 			</Container>
-		</main>
+		</section>
 	);
 };
 

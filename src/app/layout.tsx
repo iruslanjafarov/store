@@ -5,6 +5,7 @@ import { Suspense } from 'react';
 import NextTopLoader from 'nextjs-toploader';
 
 import Header from '@/sections/header';
+import Footer from '@/sections/footer';
 
 import '@/styles/style.css';
 
@@ -42,12 +43,15 @@ const robotoMono = Roboto_Flex({ subsets: ['latin'] });
 const RootLayout = ({ children }: LayoutProps<'/'>) => {
 	return (
 		<html lang='ru' className={`${robotoMono?.className} h-full antialiased`}>
-			<body className='min-h-full flex flex-col'>
-				<NextTopLoader color='#1C1C1C' />
+			<body className='min-h-screen flex flex-col'>
+				<NextTopLoader color='#1C1C1C' showSpinner={false} />
 				<Suspense>
 					<Header />
 				</Suspense>
-				{children}
+				<main className='flex-1'>{children}</main>
+				<Suspense>
+					<Footer />
+				</Suspense>
 			</body>
 		</html>
 	);
