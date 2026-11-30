@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { Suspense, useState } from 'react';
 
 import { useProducts } from '@/hooks/products/useProducts';
 
@@ -31,7 +31,9 @@ const Main = () => {
 	return (
 		<main>
 			<Container className='max-w-250! my-12 flex w-full gap-4'>
-				<Filter />
+				<Suspense>
+					<Filter />
+				</Suspense>
 				<div className='relative min-w-0 flex flex-1 flex-wrap gap-x-7 gap-y-40'>
 					{loading ? (
 						<div className='absolute inset-0 z-10 flex items-center justify-center'>
