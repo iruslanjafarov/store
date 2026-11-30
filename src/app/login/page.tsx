@@ -40,7 +40,8 @@ const Login = () => {
 				<Input
 					label='Почта'
 					type='email'
-					name='email'
+          name='email'
+          autoFocus
 					placeholder='example@example.com'
 					register={register}
 					errors={errors?.email}
