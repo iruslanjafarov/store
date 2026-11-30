@@ -39,9 +39,13 @@ const Footer = () => {
 
 	const lastProductIndex = products?.length;
 
-	const hideFooterRoute = ['/login'];
+	const hideFooterRoute = ['/sign-in', '/sign-up'];
 
-	if (hideFooterRoute?.find((route) => route === pathname)) {
+	const shouldHideFooter = hideFooterRoute.some(
+		(route) => pathname === route || pathname.startsWith(`${route}/`),
+	);
+
+	if (shouldHideFooter) {
 		return null;
 	}
 
