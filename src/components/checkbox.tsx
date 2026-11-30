@@ -1,6 +1,6 @@
 import { Checkbox as CheckboxComponent, Field, Label } from '@headlessui/react';
 
-import Icon from '@/components/icon';
+import { Icon } from '@/components/icon';
 
 /**
  * Свойства компонента чекбокса.
@@ -23,7 +23,7 @@ interface ICheckbox {
  * @returns {JSX.Element} Чекбокс с подписью
  */
 
-const Checkbox = ({ checked, onChange, label }: ICheckbox) => {
+export const Checkbox = ({ checked, onChange, label }: ICheckbox) => {
 	return (
 		<Field className='flex items-center gap-2 cursor-pointer'>
 			<CheckboxComponent
@@ -44,5 +44,3 @@ const Checkbox = ({ checked, onChange, label }: ICheckbox) => {
 		</Field>
 	);
 };
-
-export default Checkbox;

@@ -38,10 +38,7 @@ const robotoMono = Roboto_Flex({ subsets: ['latin'] });
 
 const RootLayout = ({ children }: LayoutProps<'/'>) => {
 	return (
-		<html
-			lang='en'
-			className={`${robotoMono?.className} h-full antialiased`}
-		>
+		<html lang='ru' className={`${robotoMono?.className} h-full antialiased`}>
 			<body className='min-h-full flex flex-col'>
 				<Header />
 				{children}

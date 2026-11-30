@@ -14,7 +14,7 @@ import useStore from '@/store/store';
  * @returns {{ loading: boolean }} Состояние загрузки товара
  */
 
-const useProduct = (id: string) => {
+export const useProduct = (id: string) => {
 	const [loading, setLoading] = useState<boolean>(false);
 
 	const { setProduct } = useStore();
@@ -47,5 +47,3 @@ const useProduct = (id: string) => {
 
 	return { loading };
 };
-
-export default useProduct;

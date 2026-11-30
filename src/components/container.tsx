@@ -20,10 +20,8 @@ interface IContainer {
  * @returns {JSX.Element} Компонент контейнера.
  */
 
-const Container = ({ className, children }: IContainer) => {
+export const Container = ({ className, children }: IContainer) => {
 	return (
 		<div className={`${className} max-w-450 w-full mx-auto`}>{children}</div>
 	);
 };
-
-export default Container;

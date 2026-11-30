@@ -2,13 +2,13 @@
 
 import { useRouter, usePathname, useSearchParams } from 'next/navigation';
 
-import useCategories from '@/hooks/categories/useCategories';
+import { useCategories } from '@/hooks/categories/useCategories';
 
 import useStore from '@/store/store';
 
-import Button from '@/components/button';
-import Checkbox from '@/components/checkbox';
-import Spinner from '@/components/spinner';
+import { Button } from '@/components/button';
+import { Checkbox } from '@/components/checkbox';
+import { Spinner } from '@/components/spinner';
 
 /**
  * Компонент боковой панели фильтрации товаров по категориям.

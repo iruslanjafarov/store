@@ -3,15 +3,15 @@
 import { useParams } from 'next/navigation';
 import Image from 'next/image';
 
-import useProduct from '@/hooks/products/useProduct';
+import { useProduct } from '@/hooks/products/useProduct';
 
 import useStore from '@/store/store';
 
 import { transformImageLink } from '@/utils/supabase/transformImageLink';
 
-import Container from '@/components/container';
-import Spinner from '@/components/spinner';
-import TransitionView from '@/components/transitionView';
+import { Container } from '@/components/container';
+import { Spinner } from '@/components/spinner';
+import { TransitionView } from '@/components/transitionView';
 
 /**
  * Страница подробной информации о товаре.
