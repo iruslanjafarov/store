@@ -31,7 +31,7 @@ const Login = () => {
 	};
 
 	return (
-		<main className='w-full min-h-[calc(90vh-4rem)] flex justify-center items-center'>
+		<section className='w-full min-h-[calc(90vh-4rem)] flex justify-center items-center'>
 			<form
 				onSubmit={handleSubmit(onSubmit)}
 				noValidate
@@ -40,8 +40,8 @@ const Login = () => {
 				<Input
 					label='Почта'
 					type='email'
-          name='email'
-          autoFocus
+					name='email'
+					autoFocus
 					placeholder='example@example.com'
 					register={register}
 					errors={errors?.email}
@@ -56,7 +56,7 @@ const Login = () => {
 				/>
 				<Button type='submit'>Продолжить</Button>
 			</form>
-		</main>
+		</section>
 	);
 };
 
