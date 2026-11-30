@@ -1,5 +1,8 @@
 import type { Metadata } from 'next';
 import { Roboto_Flex } from 'next/font/google';
+import { Suspense } from 'react';
+
+import NextTopLoader from 'nextjs-toploader';
 
 import Header from '@/sections/header';
 
@@ -40,7 +43,10 @@ const RootLayout = ({ children }: LayoutProps<'/'>) => {
 	return (
 		<html lang='ru' className={`${robotoMono?.className} h-full antialiased`}>
 			<body className='min-h-full flex flex-col'>
-				<Header />
+				<NextTopLoader color='#1C1C1C' />
+				<Suspense>
+					<Header />
+				</Suspense>
 				{children}
 			</body>
 		</html>
