@@ -44,7 +44,7 @@ const RootLayout = ({ children }: LayoutProps<'/'>) => {
 	return (
 		<html lang='ru' className={`${robotoMono?.className} h-full antialiased`}>
 			<body className='min-h-screen flex flex-col'>
-				<NextTopLoader color='#1C1C1C' />
+				<NextTopLoader color='#1C1C1C' showSpinner={false} />
 				<Suspense>
 					<Header />
 				</Suspense>

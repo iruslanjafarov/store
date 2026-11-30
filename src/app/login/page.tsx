@@ -2,7 +2,7 @@
 
 import { useForm, SubmitHandler } from 'react-hook-form';
 
-import { auth } from '@/utils/supabase/auth';
+import { signIn, signUp } from '@/utils/supabase/auth';
 
 import { LoginSchema, loginSchema } from '@/schemas/auth';
 
@@ -23,15 +23,19 @@ const Login = () => {
 	const {
 		register,
 		handleSubmit,
+		reset,
 		formState: { errors },
 	} = useForm<LoginSchema>({ resolver: zodResolver(loginSchema) });
 
 	const onSubmit: SubmitHandler<LoginSchema> = (data) => {
-		console.log(data);
+		signIn(data).then(() => {
+			reset();
+		});
 	};
 
 	return (
-		<section className='w-full min-h-[calc(90vh-4rem)] flex justify-center items-center'>
+		<section className='w-full min-h-[calc(90vh-4rem)] flex flex-col justify-center items-center gap-4'>
+			{/* <h1 className='text-3xl underline'>Регистрация</h1> */}
 			<form
 				onSubmit={handleSubmit(onSubmit)}
 				noValidate

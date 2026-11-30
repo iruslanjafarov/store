@@ -9,9 +9,7 @@ import { supabase } from './supabase';
  * @returns {Promise<void>} Результат регистрации.
  */
 
-//TODO: Довести до ума
-
-export const auth = async ({
+export const signUp = async ({
 	email,
 	password,
 }: {
@@ -22,4 +20,25 @@ export const auth = async ({
 		email,
 		password,
 	});
+
+	if (error) throw error;
+
+	return data;
+};
+
+export const signIn = async ({
+	email,
+	password,
+}: {
+	email: string;
+	password: string;
+}) => {
+	const { data, error } = await supabase.auth.signInWithPassword({
+		email,
+		password,
+	});
+
+	if (error) throw error;
+
+	return data;
 };
