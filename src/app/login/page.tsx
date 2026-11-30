@@ -1,68 +1,58 @@
 'use client';
 
-import { useState } from 'react';
+import { useForm, SubmitHandler } from 'react-hook-form';
 
 import { auth } from '@/utils/supabase/auth';
 
-import { Field, Label, Input } from '@headlessui/react';
+import { LoginSchema, loginSchema } from '@/schemas/auth';
 
+import { Input } from '@/components/input';
 import Button from '@/components/button';
+import { zodResolver } from '@hookform/resolvers/zod';
 
 /**
  * Форма регистрации и авторизации пользователя.
  *
+ * Использует React Hook Form для управления состоянием формы
+ * и Zod для валидации введённых данных.
+ *
  * @returns {JSX.Element} Компонент формы авторизации.
  */
 
-//TODO: Довести до ума
-
 const Login = () => {
-	const [email, setEmail] = useState<string>('');
-	const [password, setPassword] = useState<string>('');
+	const {
+		register,
+		handleSubmit,
+		formState: { errors },
+	} = useForm<LoginSchema>({ resolver: zodResolver(loginSchema) });
 
-	const handleSubmit = () => {
-		auth({ email, password });
-  };
-
-  
+	const onSubmit: SubmitHandler<LoginSchema> = (data) => {
+		console.log(data);
+	};
 
 	return (
 		<main className='w-full min-h-[calc(90vh-4rem)] flex justify-center items-center'>
 			<form
-				onSubmit={(e) => {
-					e.preventDefault();
-					handleSubmit();
-				}}
+				onSubmit={handleSubmit(onSubmit)}
+				noValidate
 				className='flex flex-col gap-5'
 			>
-				<Field className='flex flex-col gap-1'>
-					<Label className='ml-4'>Почта</Label>
-					<Input
-						type='email'
-						id='email'
-						name='email'
-						required
-						autoComplete='on'
-						value={email}
-						onChange={(e) => setEmail(e?.target?.value)}
-						className='w-100 px-5 py-3 rounded-full bg-white/30 border border-white/20 backdrop-blur-xs shadow-[0_0_8px_rgba(0,0,0,0.12)]'
-						placeholder='E-Mail'
-					/>
-				</Field>
-				<Field className='flex flex-col gap-1'>
-					<Label className='ml-4'>Пароль</Label>
-					<Input
-						type='password'
-						id='password'
-						name='password'
-						required
-						autoComplete='on'
-						value={password}
-						onChange={(e) => setPassword(e?.target?.value)}
-						className='w-100 px-5 py-3 rounded-full bg-white/30 border border-white/20 backdrop-blur-xs shadow-[0_0_8px_rgba(0,0,0,0.12)]'
-						placeholder='Пароль'
-					/>
-				</Field>
+				<Input
+					label='Почта'
+					type='email'
+					name='email'
+					placeholder='example@example.com'
+					register={register}
+					errors={errors?.email}
+				/>
+				<Input
+					label='Пароль'
+					type='password'
+					name='password'
+					placeholder='Пароль'
+					register={register}
+					errors={errors?.password}
+				/>
 				<Button type='submit'>Продолжить</Button>
 			</form>
 		</main>
