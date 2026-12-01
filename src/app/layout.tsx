@@ -3,6 +3,7 @@ import { Roboto_Flex } from 'next/font/google';
 import { Suspense } from 'react';
 
 import NextTopLoader from 'nextjs-toploader';
+import { ToastContainer } from 'react-toastify';
 
 import Header from '@/sections/header';
 import Footer from '@/sections/footer';
@@ -45,7 +46,8 @@ const RootLayout = ({ children }: LayoutProps<'/'>) => {
 		<html lang='ru' className={`${robotoMono?.className} h-full antialiased`}>
 			<body className='min-h-screen flex flex-col'>
 				<NextTopLoader color='#1C1C1C' showSpinner={false} />
-				<Suspense>
+        <ToastContainer />
+        <Suspense>
 					<Header />
 				</Suspense>
 				<main className='flex-1'>{children}</main>

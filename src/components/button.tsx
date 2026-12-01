@@ -16,7 +16,7 @@ export const Button = ({
 	return (
 		<button
 			onClick={onClick}
-			className={`py-3 border border-white bg-black text-white cursor-pointer w-full ${className}`}
+			className={`py-3 border border-white bg-black text-white cursor-pointer w-full disabled:opacity-50 disabled:pointer-events-none ${className}`}
 			{...props}
 		>
 			{children}

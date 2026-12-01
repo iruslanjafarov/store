@@ -1,3 +1,7 @@
-const SignIn = () => <h1>SignIn</h1>;
+import AuthForm from '@/components/auth/authForm';
+
+//TODO: JSDoc
+
+const SignIn = () => <AuthForm method='signIn' />;
 
 export default SignIn;
