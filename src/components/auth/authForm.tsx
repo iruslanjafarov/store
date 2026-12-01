@@ -11,6 +11,7 @@ import { signIn, signUp } from '@/utils/supabase/auth';
 
 import { LoginSchema, loginSchema } from '@/schemas/auth';
 
+import { Notification } from '@/components/notification';
 import { Input } from '@/components/input';
 import { Button } from '@/components/button';
 
@@ -46,9 +47,13 @@ const AuthForm = ({ method }: { method: 'signUp' | 'signIn' }) => {
 			setLoading(true);
 
 			if (isSignUp) {
-				await signUp(data);
+				await signUp(data).then(() =>
+					Notification({ type: 'success', message: 'Успешно!' }),
+				);
 			} else {
-				await signIn(data);
+				await signIn(data).then(() =>
+					Notification({ type: 'success', message: 'Успешно!' }),
+				);
 			}
 
 			reset();
