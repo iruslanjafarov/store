@@ -18,7 +18,7 @@ const Header = () => {
 	const router = useRouter();
 
 	const handleUser = () => {
-		router.push('/login');
+		router.push('/sign-in');
 	};
 
 	return (
