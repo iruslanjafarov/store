@@ -9,7 +9,8 @@ import { zodResolver } from '@hookform/resolvers/zod';
 
 import { signIn, signUp } from '@/utils/supabase/auth';
 
-import { LoginSchema, loginSchema } from '@/schemas/auth';
+import { signUpSchema, signInSchema } from '@/schemas/auth';
+import type { SignUpSchema, SignInSchema } from '@/schemas/auth';
 
 import { Notification } from '@/components/notification';
 import { Input } from '@/components/input';
@@ -40,21 +41,32 @@ const AuthForm = ({ method }: { method: 'signUp' | 'signIn' }) => {
 		handleSubmit,
 		reset,
 		formState: { errors },
-	} = useForm<LoginSchema>({ resolver: zodResolver(loginSchema) });
+	} = useForm<SignUpSchema | SignInSchema>({
+		resolver: zodResolver(isSignUp ? signUpSchema : signInSchema),
+	});
 
-	const onSubmit: SubmitHandler<LoginSchema> = async (data) => {
+	const onSubmit: SubmitHandler<SignUpSchema | SignInSchema> = async (data) => {
 		try {
 			setLoading(true);
 
 			if (isSignUp) {
-				await signUp(data).then(() =>
-					Notification({ type: 'success', message: 'Успешно!' }),
-				);
+				await signUp({
+					email: data.email,
+					password: data.password,
+					options: {
+						data: {
+							first_name: 'name' in data ? data.name : '',
+						},
+					},
+				});
 			} else {
-				await signIn(data).then(() =>
-					Notification({ type: 'success', message: 'Успешно!' }),
-				);
+				await signIn({
+					email: data.email,
+					password: data.password,
+				});
 			}
+
+			Notification({ type: 'success', message: 'Успешно!' });
 
 			reset();
 
@@ -72,10 +84,23 @@ const AuthForm = ({ method }: { method: 'signUp' | 'signIn' }) => {
 				{isSignUp ? 'Регистрация' : 'Авторизация'}
 			</h1>
 			<form
-				onSubmit={handleSubmit(onSubmit)}
+				onSubmit={handleSubmit(onSubmit, (errors) =>
+					console.log('Ошибки валидации:', errors),
+				)}
 				noValidate
 				className='flex flex-col gap-5'
 			>
+				{isSignUp && (
+					<Input
+						label='Имя'
+						type='text'
+						name='name'
+						autoFocus
+						placeholder='Иван Иванов'
+						register={register}
+						errors={'name' in errors ? errors?.name : undefined}
+					/>
+				)}
 				<Input
 					label='Почта'
 					type='email'

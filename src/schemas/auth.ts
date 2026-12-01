@@ -1,19 +1,18 @@
 import * as z from 'zod';
 
 /**
- * Схема валидации данных для формы авторизации.
+ * Схема валидации данных для авторизации пользователя.
  *
- * @constant loginSchema
- * @property {string} email - Адрес электронной почты. Должен соответствовать формату email, не допускающее пустого значения.
- * @property {string} password - Пароль. Обязательное поле, не допускающее пустого значения, и содержать более 6-и символов.
+ * @property {string} email - Адрес электронной почты пользователя.
+ * @property {string} password - Пароль пользователя.
  */
 
-export const loginSchema = z?.object({
-  email: z
-    ?.string()
-    ?.trim()
-    ?.min(1, { error: "Поле 'Почта' является обязательным для заполнения!" })
-    ?.email({ error: 'Данная запись не является почтовым адресом!' }),
+export const signInSchema = z?.object({
+	email: z
+		?.string()
+		?.trim()
+		?.min(1, { error: "Поле 'Почта' является обязательным для заполнения!" })
+		?.email({ error: 'Данная запись не является почтовым адресом!' }),
 	password: z
 		?.string()
 		?.nonempty({
@@ -23,7 +22,18 @@ export const loginSchema = z?.object({
 });
 
 /**
- * Тип данных формы авторизации, выведенный из схемы loginSchema.
+ * Схема валидации данных для регистрации пользователя.
+ *
+ * Расширяет signInSchema дополнительным полем имени.
+ *
+ * @property {string} name - Имя пользователя.
  */
 
-export type LoginSchema = z.infer<typeof loginSchema>;
+export const signUpSchema = signInSchema?.extend({
+	name: z
+		?.string()
+		?.min(2, { error: 'Имя должно содержать минимум 2 символа!' }),
+});
+
+export type SignInSchema = z.infer<typeof signInSchema>;
+export type SignUpSchema = z.infer<typeof signUpSchema>;

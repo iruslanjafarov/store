@@ -30,10 +30,9 @@ export const Notification = ({ type = 'default', message }: INotification) => {
 
 	toasts[type](message, {
 		position: 'top-right',
-		autoClose: 4000,
+		autoClose: 5000,
 		hideProgressBar: true,
 		closeOnClick: false,
-		pauseOnHover: true,
 		theme: 'dark',
 	});
 };
