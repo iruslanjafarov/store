@@ -1,12 +1,17 @@
 import { supabase } from './supabase';
+import { createClient } from './client';
+import { Notification } from '@/components/notification';
 
 /**
  * Авторизует пользователя через Supabase Auth.
  *
+ * Выполняет вход с использованием электронной почты и пароля.
+ * При неверных учётных данных отображает уведомление об ошибке.
+ *
  * @param {Object} params - Данные для авторизации.
- * @param {string} params.email - Адрес электронной почты пользователя.
+ * @param {string} params.email - Электронная почта пользователя.
  * @param {string} params.password - Пароль пользователя.
- * @returns {Promise<AuthResponse['data']>} - Данные авторизованного пользователя и его сессии.
+ * @returns {Promise<AuthResponse>} Данные авторизации.
  */
 
 export const signIn = async ({
@@ -16,12 +21,22 @@ export const signIn = async ({
 	email: string;
 	password: string;
 }) => {
-	const { data, error } = await supabase.auth.signInWithPassword({
+	const { data, error } = await createClient().auth.signInWithPassword({
 		email,
 		password,
 	});
 
-	if (error) throw error;
+	if (error) {
+		if (error?.code === 'invalid_credentials') {
+			Notification({
+				type: 'error',
+				message:
+					'Неверная почта или пароль! Проверьте правильность введённых данных!',
+			});
+		}
+
+		throw error;
+	}
 
 	return data;
 };
@@ -29,14 +44,17 @@ export const signIn = async ({
 /**
  * Регистрирует нового пользователя через Supabase Auth.
  *
- * @param {Parameters<typeof supabase.auth.signUp>[0]} params - Данные для регистрации.
- * @returns {Promise<AuthResponse['data']>} Данные зарегистрированного пользователя.
+ * Принимает параметры регистрации, соответствующие методу signUp
+ * Supabase Auth.
+ *
+ * @param {Parameters<typeof supabase.auth.signUp>[0]} params - Параметры регистрации.
+ * @returns {Promise<SignUpResponse>} Данные зарегистрированного пользователя.
  */
 
 export const signUp = async (
 	params: Parameters<typeof supabase.auth.signUp>[0],
 ) => {
-	const { data, error } = await supabase.auth.signUp(params);
+	const { data, error } = await createClient().auth.signUp(params);
 
 	if (error) throw error;
 
