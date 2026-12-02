@@ -105,7 +105,7 @@ const AuthForm = ({ method }: { method: 'signUp' | 'signIn' }) => {
 					label='Почта'
 					type='email'
 					name='email'
-					autoFocus
+					autoFocus={isSignIn}
 					placeholder='example@example.com'
 					register={register}
 					errors={errors?.email}
