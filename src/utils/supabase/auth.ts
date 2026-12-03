@@ -1,5 +1,7 @@
-import { supabase } from './supabase';
+import type { SignUpWithPasswordCredentials } from '@supabase/supabase-js';
+
 import { createClient } from './client';
+
 import { Notification } from '@/components/notification';
 
 /**
@@ -27,7 +29,7 @@ export const signIn = async ({
 	});
 
 	if (error) {
-		if (error?.code === 'invalid_credentials') {
+		if (error.code === 'invalid_credentials') {
 			Notification({
 				type: 'error',
 				message:
@@ -51,9 +53,7 @@ export const signIn = async ({
  * @returns {Promise<SignUpResponse>} Данные зарегистрированного пользователя.
  */
 
-export const signUp = async (
-	params: Parameters<typeof supabase.auth.signUp>[0],
-) => {
+export const signUp = async (params: SignUpWithPasswordCredentials) => {
 	const { data, error } = await createClient().auth.signUp(params);
 
 	if (error) throw error;

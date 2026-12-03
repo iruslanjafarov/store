@@ -1,5 +1,31 @@
+import { authRoutes, isRoute, protectedRoutes } from '@/config/routes';
 import { createServerClient } from '@supabase/ssr';
-import { NextResponse, type NextRequest } from 'next/server';
+import { NextRequest, NextResponse } from 'next/server';
+
+/**
+ * Создаёт ответ с перенаправлением, сохраняя cookies Supabase.
+ *
+ * @param {string} pathname - Путь перенаправления.
+ * @param {NextRequest} request - Входящий запрос.
+ * @param {NextResponse} response - Ответ Supabase.
+ * @returns {NextResponse} Ответ с перенаправлением.
+ */
+
+const createRedirect = (
+	pathname: string,
+	request: NextRequest,
+	response: NextResponse,
+): NextResponse => {
+	const redirectResponse = NextResponse.redirect(
+		new URL(pathname, request.url),
+	);
+
+	response.cookies.getAll().forEach((cookie) => {
+		redirectResponse.cookies.set(cookie);
+	});
+
+	return redirectResponse;
+};
 
 /**
  * Обновляет пользовательскую сессию Supabase и синхронизирует cookies
@@ -14,6 +40,8 @@ import { NextResponse, type NextRequest } from 'next/server';
  */
 
 export const updateSession = async (request: NextRequest) => {
+	const pathname = request?.nextUrl?.pathname;
+
 	let supabaseResponse = NextResponse?.next({ request });
 
 	const supabase = createServerClient(
@@ -45,7 +73,20 @@ export const updateSession = async (request: NextRequest) => {
 
 	const { data } = await supabase.auth.getClaims();
 
-  const user = data?.claims;
+	const claimUser = data?.claims;
+
+	const isProtectedRoute = isRoute(pathname, protectedRoutes);
+	const isAuthRoute = isRoute(pathname, authRoutes);
+
+	// Проверяем что пользователь зашел на защищенный маршрут и не является авторизированным.
+	if (isProtectedRoute && !claimUser) {
+		return createRedirect('/sign-in', request, supabaseResponse);
+	}
+
+	// Проверяем что авторизованный пользователь зашел на маршрут с авторизацией.
+	if (isAuthRoute && claimUser) {
+		return createRedirect('/', request, supabaseResponse);
+	}
 
 	return supabaseResponse;
 };

@@ -1,7 +1,7 @@
 import { useSearchParams } from 'next/navigation';
 import { useState, useMemo, useEffect } from 'react';
 
-import { supabase } from '@/utils/supabase/supabase';
+import { createClient as supabase } from '@/utils/supabase/client';
 
 import useStore from '@/store/store';
 
@@ -30,7 +30,7 @@ export const useProducts = () => {
 		const fetchData = async () => {
 			setLoading(true);
 
-			let query = supabase.from('products').select('*').order('id');
+			let query = supabase().from('products').select('*').order('id');
 
 			if (selectedCategories?.length) {
 				query = query.in('category_id', selectedCategories);

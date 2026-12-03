@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 
-import { supabase } from '@/utils/supabase/supabase';
+import { createClient as supabase } from '@/utils/supabase/client';
 
 import useStore from '@/store/store';
 
@@ -23,7 +23,7 @@ export const useProduct = (id: string) => {
 		const fetchData = async () => {
 			setLoading(true);
 
-			const { data: product, error } = await supabase
+			const { data: product, error } = await supabase()
 				?.from('products')
 				?.select(
 					`*, category:categories (
