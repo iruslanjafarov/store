@@ -5,6 +5,8 @@ import { Suspense } from 'react';
 import NextTopLoader from 'nextjs-toploader';
 import { ToastContainer } from 'react-toastify';
 
+import AuthProviderWrapper from '@/providers/authProviderWrapper';
+
 import Header from '@/sections/header';
 import Footer from '@/sections/footer';
 
@@ -47,12 +49,16 @@ const RootLayout = ({ children }: LayoutProps<'/'>) => {
 			<body className='min-h-screen flex flex-col'>
 				<NextTopLoader color='#1C1C1C' showSpinner={false} />
 				<ToastContainer />
-				<Suspense>
-					<Header />
-				</Suspense>
-				<main className='flex-1'>{children}</main>
-				<Suspense>
-					<Footer />
+				<Suspense fallback={null}>
+					<AuthProviderWrapper>
+						<Suspense>
+							<Header />
+						</Suspense>
+						<main className='flex-1'>{children}</main>
+						<Suspense>
+							<Footer />
+						</Suspense>
+					</AuthProviderWrapper>
 				</Suspense>
 			</body>
 		</html>

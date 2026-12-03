@@ -66,7 +66,7 @@ const AuthForm = ({ method }: { method: 'signUp' | 'signIn' }) => {
 				});
 			}
 
-			Notification({ type: 'success', message: 'Успешно!' });
+			Notification({ type: 'success', message: 'Успешно вошли в аккаунт!' });
 
 			reset();
 

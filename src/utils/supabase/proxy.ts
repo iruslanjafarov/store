@@ -45,7 +45,7 @@ export const updateSession = async (request: NextRequest) => {
 
 	const { data } = await supabase.auth.getClaims();
 
-	const user = data?.claims;
+  const user = data?.claims;
 
 	return supabaseResponse;
 };
