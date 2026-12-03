@@ -78,7 +78,7 @@ export const signOut = async () => {
 	} else {
 		Notification({
 			type: 'success',
-			message: 'Успешно!',
+			message: 'Успешно вышли с аккаунта!',
 		});
 	}
 };
