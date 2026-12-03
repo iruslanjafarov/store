@@ -91,7 +91,7 @@ const Filter = () => {
 						</div>
 						<Button
 							onClick={resetFilters}
-							className='mt-6 w-full bg-black px-4! py-2.5! text-sm font-medium disabled:opacity-50 disabled:cursor-not-allowed'
+							className='mt-6 w-full bg-black px-4! py-2.5! text-sm font-medium disabled:opacity-50 disabled:cursor-not-allowed!'
 							disabled={!selectedCategories?.length}
 						>
 							Сбросить фильтры
