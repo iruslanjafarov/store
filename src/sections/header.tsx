@@ -3,6 +3,8 @@
 import { useRouter } from 'nextjs-toploader/app';
 import Link from 'next/link';
 
+import { useAuthStore } from '@/hooks/store/useAuthStore';
+
 import { Container } from '@/components/container';
 import { Icon } from '@/components/icon';
 
@@ -15,11 +17,13 @@ import { Icon } from '@/components/icon';
  */
 
 const Header = () => {
-	const router = useRouter();
+  const router = useRouter();
+  
+	const { user } = useAuthStore((state) => state);
 
 	const handleUser = () => {
 		router.push('/sign-in');
-	};
+  };
 
 	return (
 		<header className='sticky top-4 z-50'>

@@ -5,6 +5,9 @@ import { Suspense } from 'react';
 import NextTopLoader from 'nextjs-toploader';
 import { ToastContainer } from 'react-toastify';
 
+import { createServer } from '@/utils/supabase/server';
+import AuthProvider from '@/providers/authProvider';
+
 import Header from '@/sections/header';
 import Footer from '@/sections/footer';
 
@@ -41,19 +44,27 @@ const robotoMono = Roboto_Flex({ subsets: ['latin'] });
  * @returns {JSX.Element} Корневой layout приложения.
  */
 
-const RootLayout = ({ children }: LayoutProps<'/'>) => {
+const RootLayout = async ({ children }: LayoutProps<'/'>) => {
+	const server = await createServer();
+
+	const {
+		data: { user },
+	} = await server?.auth?.getUser();
+
 	return (
 		<html lang='ru' className={`${robotoMono?.className} h-full antialiased`}>
 			<body className='min-h-screen flex flex-col'>
 				<NextTopLoader color='#1C1C1C' showSpinner={false} />
 				<ToastContainer />
-				<Suspense>
-					<Header />
-				</Suspense>
-				<main className='flex-1'>{children}</main>
-				<Suspense>
-					<Footer />
-				</Suspense>
+				<AuthProvider initialUser={user}>
+					<Suspense>
+						<Header />
+					</Suspense>
+					<main className='flex-1'>{children}</main>
+					<Suspense>
+						<Footer />
+					</Suspense>
+				</AuthProvider>
 			</body>
 		</html>
 	);
