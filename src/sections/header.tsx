@@ -57,7 +57,7 @@ const Header = () => {
 									<MenuItem>
 										<button
 											onClick={signOut}
-											className='w-full text-left px-4 py-2.5 rounded-lg text-sm font-medium transition-colors duration-200 data-focus:bg-gray-200'
+											className='w-full text-left px-4 py-2.5 rounded-lg text-sm font-medium cursor-pointer transition-colors duration-200 data-focus:bg-gray-200'
 										>
 											Выйти
 										</button>
