@@ -60,3 +60,25 @@ export const signUp = async (
 
 	return data;
 };
+
+/**
+ * Выполняет выход пользователя из аккаунта через Supabase Auth.
+ *
+ * При успешном выходе отображает уведомление об успешной деавторизации.
+ * При возникновении ошибки выводит её в консоль.
+ *
+ * @returns {Promise<void>} Promise, завершающийся после выхода из аккаунта.
+ */
+
+export const signOut = async () => {
+	const { error } = await createClient().auth.signOut();
+
+	if (error) {
+		console.error(error);
+	} else {
+		Notification({
+			type: 'success',
+			message: 'Успешно!',
+		});
+	}
+};
