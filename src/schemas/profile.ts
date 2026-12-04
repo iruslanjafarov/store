@@ -13,7 +13,9 @@ export const profileSchema = z?.object({
 		?.trim()
 		?.min(1, { error: "Поле 'Почта' является обязательным для заполнения!" })
 		?.email({ error: 'Данная запись не является почтовым адресом!' }),
-	first_name: z?.string(),
+	first_name: z
+		?.string()
+		?.min(1, { error: "Поле 'Имя' не может быть пустым!" }),
 });
 
 export type ProfileSchema = z.infer<typeof profileSchema>;

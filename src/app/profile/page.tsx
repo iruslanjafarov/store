@@ -1,14 +1,32 @@
 'use client';
 
-import { Button } from '@/components/button';
+import Image from 'next/image';
+import { SubmitHandler, useForm } from 'react-hook-form';
+
+import { createClient } from '@/utils/supabase/client';
+
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useAuthStore } from '@/hooks/store/useAuthStore';
+
+import { ProfileSchema, profileSchema } from '@/schemas/profile';
+
+import { Notification } from '@/components/notification';
 import { Container } from '@/components/container';
 import { Input } from '@/components/input';
-import { useAuthStore } from '@/hooks/store/useAuthStore';
-import { ProfileSchema, profileSchema } from '@/schemas/profile';
-import { zodResolver } from '@hookform/resolvers/zod';
-import Image from 'next/image';
-import { useEffect } from 'react';
-import { SubmitHandler, useForm } from 'react-hook-form';
+import { Button } from '@/components/button';
+
+/**
+ * Страница профиля пользователя.
+ *
+ * Отображает аватар, адрес электронной почты и имя пользователя.
+ * Позволяет редактировать личные данные с помощью React Hook Form
+ * и Zod, а также обновлять их через Supabase Auth.
+ *
+ * При успешном изменении электронной почты отправляет уведомление
+ * о необходимости её подтверждения.
+ *
+ * @returns {JSX.Element} Страница профиля пользователя.
+ */
 
 const Profile = () => {
 	const { user } = useAuthStore((state) => state);
@@ -18,29 +36,51 @@ const Profile = () => {
 	const {
 		register,
 		handleSubmit,
-		getValues,
-		formState: { errors },
+		formState: { errors, isSubmitting },
 	} = useForm<ProfileSchema>({
 		defaultValues: {
-			email: user_metadata?.email ?? '',
+			email: user?.email ?? '',
 			first_name: user_metadata?.first_name ?? '',
 		},
 		resolver: zodResolver(profileSchema),
 	});
 
-	useEffect(() => {
-		console.log(getValues());
-	}, []);
+	const onSubmit: SubmitHandler<ProfileSchema> = async (formData) => {
+		const { data, error } = await createClient().auth.updateUser({
+			email: formData.email,
+			data: { first_name: formData.first_name },
+		});
 
-	const onSubmit: SubmitHandler<ProfileSchema> = (data) => {
-		console.log(data);
+		if (error) {
+			Notification({
+				type: 'error',
+				message: error.message,
+			});
+
+			return;
+		}
+
+		if (data.user.new_email) {
+			Notification({
+				type: 'success',
+				message:
+					'Письмо отправлено! Подтвердите новый адрес электронной почты.',
+			});
+
+			return;
+		}
+
+		Notification({
+			type: 'success',
+			message: 'Данные профиля успешно обновлены!',
+		});
 	};
 
 	return (
 		<Container className='max-w-250! my-12 flex justify-between w-full'>
 			<div className='size-80'>
 				<Image
-					src={user_metadata?.avatar}
+					src={user_metadata?.avatar || null}
 					width={400}
 					height={400}
 					className='object-cover border border-gray-300 rounded-full'
@@ -71,7 +111,13 @@ const Profile = () => {
 						register={register}
 						errors={'first_name' in errors ? errors?.first_name : undefined}
 					/>
-					<Button type='submit'>Сохранить изменения</Button>
+					<Button
+						type='submit'
+						className='disabled:opacity-50 disabled:cursor-not-allowed!'
+						disabled={isSubmitting}
+					>
+						Сохранить изменения
+					</Button>
 				</div>
 			</form>
 		</Container>
