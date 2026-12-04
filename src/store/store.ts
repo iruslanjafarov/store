@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { devtools } from 'zustand/middleware';
 
 import { IProduct } from '@/types/product';
 import { ICategory } from '@/types/category';
@@ -9,7 +10,7 @@ import { ICategory } from '@/types/category';
  * @property {IProduct[]} products - Список товаров
  * @property {IProduct | null} product - Выбранный товар
  * @property {ICategory[]} categories - Список категорий
- * 
+ *
  * @property {(products: IProduct[]) => void} setProducts - Обновление списка товаров
  * @property {(product: IProduct) => void} setProduct - Обновление выбранного товара
  * @property {(categories: ICategory[]) => void} setCategories - Обновление списка категорий
@@ -33,14 +34,16 @@ interface IStore {
 
 //TODO: Добавить Devtools
 
-const useStore = create<IStore>((set) => ({
-	products: [],
-	product: null,
-	categories: [],
+const useStore = create<IStore>()(
+	devtools((set) => ({
+		products: [],
+		product: null,
+		categories: [],
 
-	setProducts: (products) => set({ products }),
-	setProduct: (product) => set({ product }),
-	setCategories: (categories) => set({ categories }),
-}));
+		setProducts: (products) => set({ products }),
+		setProduct: (product) => set({ product }),
+		setCategories: (categories) => set({ categories }),
+	})),
+);
 
 export default useStore;

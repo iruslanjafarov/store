@@ -3,6 +3,7 @@ import type { SignUpWithPasswordCredentials } from '@supabase/supabase-js';
 import { createClient } from './client';
 
 import { Notification } from '@/components/notification';
+import { isRoute, protectedRoutes } from '@/config/routes';
 
 /**
  * Авторизует пользователя через Supabase Auth.
@@ -70,15 +71,20 @@ export const signUp = async (params: SignUpWithPasswordCredentials) => {
  * @returns {Promise<void>} Promise, завершающийся после выхода из аккаунта.
  */
 
-export const signOut = async () => {
+export const signOut = async ({
+	pathname,
+	router,
+}: {
+	pathname: string;
+	router: { replace: (href: string) => void };
+}) => {
 	const { error } = await createClient().auth.signOut();
 
 	if (error) {
 		console.error(error);
-	} else {
-		Notification({
-			type: 'success',
-			message: 'Успешно вышли с аккаунта!',
-		});
+	}
+
+	if (isRoute(pathname, protectedRoutes)) {
+		router?.replace('/sign-in');
 	}
 };

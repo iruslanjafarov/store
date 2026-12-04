@@ -8,6 +8,7 @@ import { useForm, SubmitHandler } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 
 import { signIn, signUp } from '@/utils/supabase/auth';
+import { transformUsersAvatarLink } from '@/utils/supabase/transform/transformUsersAvatarLink';
 
 import { signUpSchema, signInSchema } from '@/schemas/auth';
 import type { SignUpSchema, SignInSchema } from '@/schemas/auth';
@@ -55,7 +56,8 @@ const AuthForm = ({ method }: { method: 'signUp' | 'signIn' }) => {
 					password: data.password,
 					options: {
 						data: {
-							first_name: 'name' in data ? data.name : '',
+							first_name: 'first_name' in data ? data.first_name : '',
+							avatar: transformUsersAvatarLink('avatar.png'),
 						},
 					},
 				});
@@ -84,9 +86,7 @@ const AuthForm = ({ method }: { method: 'signUp' | 'signIn' }) => {
 				{isSignUp ? 'Регистрация' : 'Авторизация'}
 			</h1>
 			<form
-				onSubmit={handleSubmit(onSubmit, (errors) =>
-					console.log('Ошибки валидации:', errors),
-				)}
+				onSubmit={handleSubmit(onSubmit)}
 				noValidate
 				className='flex flex-col gap-5'
 			>
@@ -94,11 +94,11 @@ const AuthForm = ({ method }: { method: 'signUp' | 'signIn' }) => {
 					<Input
 						label='Имя'
 						type='text'
-						name='name'
+						name='first_name'
 						autoFocus
 						placeholder='Иван Иванов'
 						register={register}
-						errors={'name' in errors ? errors?.name : undefined}
+						errors={'first_name' in errors ? errors?.first_name : undefined}
 					/>
 				)}
 				<Input

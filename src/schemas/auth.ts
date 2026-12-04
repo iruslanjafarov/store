@@ -26,11 +26,11 @@ export const signInSchema = z?.object({
  *
  * Расширяет signInSchema дополнительным полем имени.
  *
- * @property {string} name - Имя пользователя.
+ * @property {string} first_name - Имя пользователя.
  */
 
 export const signUpSchema = signInSchema?.extend({
-	name: z
+	first_name: z
 		?.string()
 		?.min(2, { error: 'Имя должно содержать минимум 2 символа!' }),
 });

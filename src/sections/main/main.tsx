@@ -6,7 +6,7 @@ import { useProducts } from '@/hooks/products/useProducts';
 
 import useStore from '@/store/store';
 
-import { transformImageLink } from '@/utils/supabase/transformImageLink';
+import { transformImageLink } from '@/utils/supabase/transform/transformImageLink';
 
 import { Container } from '@/components/container';
 import { TransitionView } from '@/components/transitionView';

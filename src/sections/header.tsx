@@ -1,6 +1,7 @@
 'use client';
 
 import { useRouter } from 'nextjs-toploader/app';
+import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 
 import { useAuthStore } from '@/hooks/store/useAuthStore';
@@ -20,8 +21,13 @@ import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react';
 
 const Header = () => {
 	const router = useRouter();
+	const pathname = usePathname();
 
 	const { user } = useAuthStore((state) => state);
+
+	const handleSignOut = async () => {
+		await signOut({ pathname, router });
+	};
 
 	return (
 		<header className='sticky top-4 z-50'>
@@ -56,7 +62,7 @@ const Header = () => {
 									</MenuItem>
 									<MenuItem>
 										<button
-											onClick={signOut}
+											onClick={handleSignOut}
 											className='w-full text-left px-4 py-2.5 rounded-lg text-sm font-medium cursor-pointer transition-colors duration-200 data-focus:bg-gray-200'
 										>
 											Выйти

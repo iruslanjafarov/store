@@ -4,7 +4,8 @@ const nextConfig: NextConfig = {
 	/* config options here */
 	cacheComponents: true,
 	partialPrefetching: true,
-	reactCompiler: true,
+  reactCompiler: true,
+  agentRules: false,
 	turbopack: {
 		rules: {
 			'*.css': {

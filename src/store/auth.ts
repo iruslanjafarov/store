@@ -1,4 +1,5 @@
 import { createStore } from 'zustand/vanilla';
+import { devtools } from 'zustand/middleware';
 
 import type { User } from '@supabase/supabase-js';
 import type { IAuth } from '@/types/auth/auth';
@@ -14,10 +15,12 @@ import type { IAuth } from '@/types/auth/auth';
  */
 
 const createAuthStore = (initialUser: User | null) =>
-	createStore<IAuth>((set) => ({
-		user: initialUser,
+	createStore<IAuth>()(
+		devtools((set) => ({
+			user: initialUser,
 
-		setUser: (user: User | null) => set({ user }),
-	}));
+			setUser: (user: User | null) => set({ user }),
+		})),
+	);
 
 export default createAuthStore;
