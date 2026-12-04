@@ -1,10 +1,10 @@
 import * as z from 'zod';
 
 /**
- * Схема валидации данных для авторизации пользователя.
+ * Схема валидации данных профиля пользователя.
  *
  * @property {string} email - Адрес электронной почты пользователя.
- * @property {string} password - Пароль пользователя.
+ * @property {string} first_name - Имя пользователя.
  */
 
 export const profileSchema = z?.object({
