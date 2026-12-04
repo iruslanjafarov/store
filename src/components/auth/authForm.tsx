@@ -8,6 +8,7 @@ import { useForm, SubmitHandler } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 
 import { signIn, signUp } from '@/utils/supabase/auth';
+import { transformUsersAvatarLink } from '@/utils/supabase/transform/transformUsersAvatarLink';
 
 import { signUpSchema, signInSchema } from '@/schemas/auth';
 import type { SignUpSchema, SignInSchema } from '@/schemas/auth';
@@ -56,7 +57,7 @@ const AuthForm = ({ method }: { method: 'signUp' | 'signIn' }) => {
 					options: {
 						data: {
 							first_name: 'name' in data ? data.name : '',
-							avatar: 'someavatarlink',
+							avatar: transformUsersAvatarLink('avatar.png'),
 						},
 					},
 				});
