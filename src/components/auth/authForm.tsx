@@ -56,6 +56,7 @@ const AuthForm = ({ method }: { method: 'signUp' | 'signIn' }) => {
 					options: {
 						data: {
 							first_name: 'name' in data ? data.name : '',
+							avatar: 'someavatarlink',
 						},
 					},
 				});
