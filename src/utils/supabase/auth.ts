@@ -87,4 +87,9 @@ export const signOut = async ({
 	if (isRoute(pathname, protectedRoutes)) {
 		router?.replace('/sign-in');
 	}
+
+	Notification({
+		type: 'success',
+		message: 'Успешный выход с аккаунта!',
+	});
 };
