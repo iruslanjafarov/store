@@ -1,9 +1,11 @@
 'use client';
 
-import Image from 'next/image';
+import { useState } from 'react';
 import { SubmitHandler, useForm } from 'react-hook-form';
 
 import { createClient } from '@/utils/supabase/client';
+import { uploadFile } from '@/utils/supabase/upload';
+import { transformUsersAvatarLink } from '@/utils/supabase/transform/transformUsersAvatarLink';
 
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useAuthStore } from '@/hooks/store/useAuthStore';
@@ -12,6 +14,8 @@ import { ProfileSchema, profileSchema } from '@/schemas/profile';
 
 import { Notification } from '@/components/notification';
 import { Container } from '@/components/container';
+import { Spinner } from '@/components/spinner';
+import { Avatar } from '@/components/profile/avatar';
 import { Input } from '@/components/input';
 import { Button } from '@/components/button';
 
@@ -30,6 +34,8 @@ import { Button } from '@/components/button';
 
 const Profile = () => {
 	const { user } = useAuthStore((state) => state);
+
+	const [loading, setLoading] = useState<boolean>(false);
 
 	const user_metadata = user?.user_metadata;
 
@@ -76,19 +82,53 @@ const Profile = () => {
 		});
 	};
 
+	const updateUserAvatar = async (avatar: File) => {
+		setLoading(true);
+
+		try {
+			await uploadFile(avatar, `/users/${user?.id}/${avatar.name}`);
+
+			const { error } = await createClient().auth.updateUser({
+				data: { avatar: transformUsersAvatarLink(avatar.name) },
+			});
+
+			if (error) {
+				throw new Error(error.message);
+			}
+
+			Notification({
+				type: 'success',
+				message: 'Аватар был успешно изменен!',
+			});
+		} catch (error) {
+			if (error instanceof Error) {
+				Notification({
+					type: 'error',
+					message:
+						'Произошла ошибка изменения аватара! Обратитесь в поддержку.',
+				});
+			}
+		} finally {
+			setLoading(false);
+		}
+	};
+
 	return (
 		<Container className='max-w-250! my-12 flex justify-between w-full'>
-			<div className='size-80'>
-				{user_metadata?.avatar && (
-					<Image
-						src={user_metadata?.avatar}
-						width={400}
-						height={400}
-						className='object-cover border border-gray-300 rounded-full'
-						alt='avatar'
-						loading='eager'
-					/>
-				)}
+			<div className='size-80 flex flex-col gap-2 border border-gray-300 rounded-full'>
+				{user_metadata?.avatar &&
+					(loading ? (
+						<div className='flex w-full h-full justify-center items-center'>
+							<Spinner />
+						</div>
+					) : (
+						<Avatar
+							src={user_metadata.avatar}
+							onChange={(avatar) => {
+								updateUserAvatar(avatar);
+							}}
+						/>
+					))}
 			</div>
 			<form
 				onSubmit={handleSubmit(onSubmit, (errors) =>
