@@ -91,7 +91,7 @@ const Profile = () => {
 			await uploadFile(avatar, `/users/${user?.id}/avatar${extension}`);
 
 			const { error } = await createClient().auth.updateUser({
-				data: { avatar: transformUsersAvatarLink(avatar?.name, user?.id) },
+				data: { avatar: transformUsersAvatarLink(`avatar${extension}`, user?.id) },
 			});
 
 			if (error) {
