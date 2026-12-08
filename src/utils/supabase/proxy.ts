@@ -1,6 +1,10 @@
-import { authRoutes, isRoute, protectedRoutes } from '@/config/routes';
-import { createServerClient } from '@supabase/ssr';
 import { NextRequest, NextResponse } from 'next/server';
+
+import { createServerClient } from '@supabase/ssr';
+
+import { isRoute } from '../routes/isRoute';
+
+import { authRoutes, protectedRoutes } from '@/config/routes';
 
 /**
  * Создаёт ответ с перенаправлением, сохраняя cookies Supabase.
