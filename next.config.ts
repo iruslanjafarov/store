@@ -4,8 +4,7 @@ const nextConfig: NextConfig = {
 	/* config options here */
 	cacheComponents: true,
 	partialPrefetching: true,
-  reactCompiler: true,
-  agentRules: false,
+	reactCompiler: true,
 	turbopack: {
 		rules: {
 			'*.css': {
@@ -20,6 +19,9 @@ const nextConfig: NextConfig = {
 	},
 	images: {
 		remotePatterns: [{ protocol: 'https', hostname: '**.supabase.co' }],
+	},
+	experimental: {
+		agentUpgrade: false,
 	},
 };
 
