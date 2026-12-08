@@ -86,10 +86,12 @@ const Profile = () => {
 		setLoading(true);
 
 		try {
-			await uploadFile(avatar, `/users/${user?.id}/${avatar.name}`);
+			const extension = avatar.name.slice(avatar.name.lastIndexOf('.'));
+
+			await uploadFile(avatar, `/users/${user?.id}/avatar${extension}`);
 
 			const { error } = await createClient().auth.updateUser({
-				data: { avatar: transformUsersAvatarLink(avatar.name) },
+				data: { avatar: transformUsersAvatarLink(avatar?.name, user?.id) },
 			});
 
 			if (error) {
