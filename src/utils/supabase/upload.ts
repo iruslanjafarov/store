@@ -13,7 +13,7 @@ import { createClient } from './client';
 export const uploadFile = async (file: File, pathToUpload: string) => {
 	const { error } = await createClient()
 		.storage.from('assets')
-		.upload(pathToUpload, file, { upsert: true });
+		.upload(pathToUpload, file, { upsert: true, cacheControl: '0' });
 
 	if (error) {
 		throw new Error(error.message);
