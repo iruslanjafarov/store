@@ -1,4 +1,4 @@
-import { toast } from 'react-toastify';
+import { toast } from 'sonner';
 
 /**
  * Интерфейс параметров уведомления.
@@ -28,11 +28,5 @@ export const Notification = ({ type = 'default', message }: INotification) => {
 		default: toast,
 	};
 
-	toasts[type](message, {
-		position: 'top-right',
-		autoClose: 5000,
-		hideProgressBar: true,
-		closeOnClick: false,
-		theme: 'dark',
-	});
+	toasts[type](message);
 };
