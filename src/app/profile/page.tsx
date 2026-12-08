@@ -79,14 +79,16 @@ const Profile = () => {
 	return (
 		<Container className='max-w-250! my-12 flex justify-between w-full'>
 			<div className='size-80'>
-				<Image
-					src={user_metadata?.avatar || null}
-					width={400}
-					height={400}
-					className='object-cover border border-gray-300 rounded-full'
-					alt='avatar'
-					loading='eager'
-				/>
+				{user_metadata?.avatar && (
+					<Image
+						src={user_metadata?.avatar}
+						width={400}
+						height={400}
+						className='object-cover border border-gray-300 rounded-full'
+						alt='avatar'
+						loading='eager'
+					/>
+				)}
 			</div>
 			<form
 				onSubmit={handleSubmit(onSubmit, (errors) =>
