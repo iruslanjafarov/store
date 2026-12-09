@@ -35,7 +35,7 @@ const Product = ({ id, name, price, thumbnail }: IProduct) => {
 
 			<div className='relative z-10 flex w-full flex-1 gap-2'>
 				<Button>В корзину</Button>
-				<Button>Купить сразу</Button>
+				<Button className='cursor-not-allowed!' disabled>Купить сразу</Button>
 			</div>
 		</div>
 	);
