@@ -37,9 +37,10 @@ const Header = () => {
 						<h1 className='text-xl font-bold tracking-tighter'>Jafarov</h1>
 					</Link>
 					<div className='flex items-center gap-2'>
-						<Link href='/cart'>
+						<Icon name='bag' className='size-6 cursor-not-allowed' />
+						{/* <Link href='/cart'>
 							<Icon name='bag' className='size-6 cursor-pointer' />
-						</Link>
+						</Link> */}
 						<Menu>
 							<MenuButton
 								onClick={() => {

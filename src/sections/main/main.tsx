@@ -3,16 +3,18 @@
 import { Suspense, useState } from 'react';
 
 import { useProducts } from '@/hooks/products/useProducts';
+import { useCart } from '@/hooks/cart/useCart';
 
 import useStore from '@/store/store';
 
 import { transformImageLink } from '@/utils/supabase/transform/transformImageLink';
 
+import Filter from '@/sections/main/filter';
+
 import { Container } from '@/components/container';
 import { TransitionView } from '@/components/transitionView';
 import { Spinner } from '@/components/spinner';
-import Filter from '@/sections/main/filter';
-import Product from '@/components/main/product';
+import { Product } from '@/components/main/product';
 
 /**
  * Главная страница магазина с каталогом товаров и фильтрацией.
@@ -24,7 +26,9 @@ import Product from '@/components/main/product';
 const Main = () => {
 	const [isFirstView, setIsFirstView] = useState(true);
 
-	const { loading } = useProducts();
+  const { loading: loadingProducts } = useProducts();
+  // Привести в нормальный вид
+	const { loading: loadingCart } = useCart();
 
 	const products = useStore(state => state.products);
 
@@ -34,7 +38,7 @@ const Main = () => {
 				<Filter />
 			</Suspense>
 			<div className='relative min-w-0 flex flex-1 flex-wrap gap-x-7 gap-y-40'>
-				{loading ? (
+				{loadingProducts ? (
 					<div className='absolute inset-0 z-10 flex items-center justify-center'>
 						<Spinner />
 					</div>

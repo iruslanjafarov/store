@@ -2,6 +2,8 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { useState } from 'react';
 
+import { useCartStore } from '@/store/cart';
+
 import { useAuthStore } from '@/hooks/store/useAuthStore';
 
 import { addProductInCart } from '@/api/cart/addProductInCart';
@@ -10,6 +12,7 @@ import { IProduct } from '@/types/product';
 
 import { Notification } from '@/components/notification';
 import { Button } from '@/components/button';
+import { removeProductInCart } from '@/api/cart/removeProductInCart';
 
 /**
  * Карточка товара с изображением, названием, ценой и кнопками покупки.
@@ -18,10 +21,18 @@ import { Button } from '@/components/button';
  * @returns {JSX.Element} Компонент карточки товара
  */
 
-const Product = ({ id, name, price, thumbnail }: IProduct) => {
+export const Product = ({ id, name, price, thumbnail }: IProduct) => {
 	const [loadingAddingCart, setLoadingAddingCart] = useState(false);
+	const [loadingRemoveCart, setLoadingRemoveCart] = useState(false);
 
 	const user = useAuthStore((state) => state.user);
+
+	const addCart = useCartStore((state) => state.addCart);
+	const removeCart = useCartStore((state) => state.removeCart);
+
+	const isInCart = useCartStore((state) =>
+		state.cart.some((product) => product.product_id === id),
+	);
 
 	const handleAddProductInCart = async () => {
 		if (!user) {
@@ -36,7 +47,9 @@ const Product = ({ id, name, price, thumbnail }: IProduct) => {
 		try {
 			setLoadingAddingCart(true);
 
-			await addProductInCart(id, user?.id);
+			const { cartProduct } = await addProductInCart(user.id, id);
+
+			addCart(cartProduct);
 
 			Notification({
 				type: 'success',
@@ -52,6 +65,40 @@ const Product = ({ id, name, price, thumbnail }: IProduct) => {
 			});
 		} finally {
 			setLoadingAddingCart(false);
+		}
+	};
+
+	const handleRemoveProductInCart = async () => {
+		if (!user) {
+			Notification({
+				type: 'error',
+				message: 'Для удаления товаров из корзины необходимо авторизоваться!',
+			});
+
+			return;
+		}
+
+		try {
+			setLoadingRemoveCart(true);
+
+			const { removingCartProduct } = await removeProductInCart(user?.id, id);
+
+      removeCart(removingCartProduct);
+
+			Notification({
+				type: 'success',
+				message: 'Товар успешно удален из корзины!',
+			});
+		} catch (error) {
+			console.error(error);
+
+			Notification({
+				type: 'error',
+				message:
+					'Произошла ошибка при удалении товара из корзины! Обратитесь в поддержку.',
+			});
+		} finally {
+			setLoadingRemoveCart(false);
 		}
 	};
 
@@ -76,15 +123,20 @@ const Product = ({ id, name, price, thumbnail }: IProduct) => {
 			</data>
 
 			<div className='relative z-10 flex w-full flex-1 gap-2'>
-				<Button onClick={handleAddProductInCart} disabled={loadingAddingCart}>
-					{!loadingAddingCart ? 'В корзину' : 'Загрузка'}
-				</Button>
-				<Button className='cursor-not-allowed!' disabled>
-					Купить сразу
-				</Button>
+				{isInCart ? (
+					<Button
+						onClick={handleRemoveProductInCart}
+						disabled={loadingRemoveCart}
+						className='bg-red-600'
+					>
+						{!loadingRemoveCart ? 'Удалить из корзины' : 'Удаление'}
+					</Button>
+				) : (
+					<Button onClick={handleAddProductInCart} disabled={loadingAddingCart}>
+						{!loadingAddingCart ? 'В корзину' : 'Загрузка'}
+					</Button>
+				)}
 			</div>
 		</div>
 	);
 };
-
-export default Product;
