@@ -1,8 +1,14 @@
 import Link from 'next/link';
 import Image from 'next/image';
+import { useState } from 'react';
+
+import { useAuthStore } from '@/hooks/store/useAuthStore';
+
+import { addProductInCart } from '@/api/cart/addProductInCart';
 
 import { IProduct } from '@/types/product';
 
+import { Notification } from '@/components/notification';
 import { Button } from '@/components/button';
 
 /**
@@ -13,6 +19,42 @@ import { Button } from '@/components/button';
  */
 
 const Product = ({ id, name, price, thumbnail }: IProduct) => {
+	const [loadingAddingCart, setLoadingAddingCart] = useState(false);
+
+	const user = useAuthStore((state) => state.user);
+
+	const handleAddProductInCart = async () => {
+		if (!user) {
+			Notification({
+				type: 'error',
+				message: 'Для добавления товаров в корзину необходимо авторизоваться!',
+			});
+
+			return;
+		}
+
+		try {
+			setLoadingAddingCart(true);
+
+			await addProductInCart(id, user?.id);
+
+			Notification({
+				type: 'success',
+				message: 'Товар успешно добавлен в корзину!',
+			});
+		} catch (error) {
+			console.error(error);
+
+			Notification({
+				type: 'error',
+				message:
+					'Произошла ошибка при добавлении товара в корзину! Обратитесь в поддержку.',
+			});
+		} finally {
+			setLoadingAddingCart(false);
+		}
+	};
+
 	return (
 		<div className='relative flex w-60 shrink-0 flex-col gap-2'>
 			<Link href={`/detail/${id}`} className='absolute inset-0 z-0' />
@@ -34,8 +76,12 @@ const Product = ({ id, name, price, thumbnail }: IProduct) => {
 			</data>
 
 			<div className='relative z-10 flex w-full flex-1 gap-2'>
-				<Button>В корзину</Button>
-				<Button>Купить сразу</Button>
+				<Button onClick={handleAddProductInCart} disabled={loadingAddingCart}>
+					{!loadingAddingCart ? 'В корзину' : 'Загрузка'}
+				</Button>
+				<Button className='cursor-not-allowed!' disabled>
+					Купить сразу
+				</Button>
 			</div>
 		</div>
 	);

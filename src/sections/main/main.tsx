@@ -26,7 +26,7 @@ const Main = () => {
 
 	const { loading } = useProducts();
 
-	const { products } = useStore();
+	const products = useStore(state => state.products);
 
 	return (
 		<Container className='max-w-250! my-12 flex w-full gap-4'>

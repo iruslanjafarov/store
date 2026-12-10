@@ -3,7 +3,8 @@ import type { SignUpWithPasswordCredentials } from '@supabase/supabase-js';
 import { createClient } from './client';
 
 import { Notification } from '@/components/notification';
-import { isRoute, protectedRoutes } from '@/config/routes';
+import { isRoute } from '../routes/isRoute';
+import { protectedRoutes } from '@/config/routes';
 
 /**
  * Авторизует пользователя через Supabase Auth.

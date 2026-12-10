@@ -34,12 +34,12 @@ const Footer = () => {
 
 	const pathname = usePathname();
 
-	const { products } = useStore();
+	const products = useStore(state => state.products);
 	const { loading } = useProducts();
 
 	const lastProductIndex = products?.length;
 
-	const hideFooterRoute = ['/sign-in', '/sign-up', '/detail', '/profile'];
+	const hideFooterRoute = ['/sign-in', '/sign-up', '/detail', '/profile', '/cart'];
 
 	const shouldHideFooter = hideFooterRoute.some(
 		(route) => pathname === route || pathname.startsWith(`${route}/`),

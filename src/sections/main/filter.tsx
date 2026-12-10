@@ -27,7 +27,7 @@ const Filter = () => {
 	const pathname = usePathname();
 	const searchParams = useSearchParams();
 
-	const { categories } = useStore();
+	const categories = useStore(state => state.categories);
 
 	const { loading } = useCategories();
 

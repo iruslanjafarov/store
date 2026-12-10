@@ -30,7 +30,7 @@ const Detail = () => {
 
 	const { loading } = useProduct(productId);
 
-	const { product } = useStore();
+	const product = useStore(state => state.product);
 
 	return (
 		<section className='flex w-full min-h-[calc(100vh-4rem)]'>
