@@ -24,7 +24,7 @@ export const useProducts = () => {
 			.filter((category) => Number?.isFinite(category) && category !== 0);
 	}, [searchParams]);
 
-	const { setProducts } = useStore();
+	const setProducts = useStore(state => state.setProducts);
 
 	useEffect(() => {
 		const fetchData = async () => {

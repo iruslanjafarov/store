@@ -21,7 +21,7 @@ import { Button } from '@/components/button';
 const Product = ({ id, name, price, thumbnail }: IProduct) => {
 	const [loadingAddingCart, setLoadingAddingCart] = useState(false);
 
-	const { user } = useAuthStore((state) => state);
+	const user = useAuthStore((state) => state.user);
 
 	const handleAddProductInCart = async () => {
 		if (!user) {

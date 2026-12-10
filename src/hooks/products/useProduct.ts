@@ -17,7 +17,7 @@ import useStore from '@/store/store';
 export const useProduct = (id: string) => {
 	const [loading, setLoading] = useState<boolean>(false);
 
-	const { setProduct } = useStore();
+	const setProduct = useStore(state => state.setProduct);
 
 	useEffect(() => {
 		const fetchData = async () => {

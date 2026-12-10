@@ -23,7 +23,7 @@ const Header = () => {
 	const router = useRouter();
 	const pathname = usePathname();
 
-	const { user } = useAuthStore((state) => state);
+	const user = useAuthStore((state) => state.user);
 
 	const handleSignOut = async () => {
 		await signOut({ pathname, router });

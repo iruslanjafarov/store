@@ -34,7 +34,7 @@ const Footer = () => {
 
 	const pathname = usePathname();
 
-	const { products } = useStore();
+	const products = useStore(state => state.products);
 	const { loading } = useProducts();
 
 	const lastProductIndex = products?.length;

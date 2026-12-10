@@ -14,7 +14,7 @@ import useStore from '@/store/store';
 export const useCategories = () => {
 	const [loading, setLoading] = useState<boolean>(true);
 
-	const { setCategories } = useStore();
+	const setCategories = useStore((state) => state.setCategories);
 
 	useEffect(() => {
 		const fetchData = async () => {

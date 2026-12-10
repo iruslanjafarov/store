@@ -33,7 +33,7 @@ import { Button } from '@/components/button';
  */
 
 const Profile = () => {
-	const { user } = useAuthStore((state) => state);
+	const user = useAuthStore((state) => state.user);
 
 	const [loading, setLoading] = useState<boolean>(false);
 
