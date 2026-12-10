@@ -5,9 +5,10 @@ import { devtools } from 'zustand/middleware';
 /**
  * Интерфейс глобального хранилища корзины.
  *
- * @property {ICart[]} cart - Массив товаров в корзине.
- * @property {(cart: ICart[]) => void} setCart - Обновляет содержимое корзины.
- * @property {(product: ICart) => void} addCart - Добавляет новую запись в корзину.
+ * @property {ICart[]} cart - Массив товаров, добавленных в корзину.
+ * @property {(cart: ICart[]) => void} setCart - Полностью заменяет содержимое корзины.
+ * @property {(product: ICart) => void} addCart - Добавляет новую запись товара в корзину.
+ * @property {(deletingProduct: ICart) => void} removeCart - Удаляет товар из корзины по его идентификатору.
  */
 
 interface IUseCartStore {
@@ -15,6 +16,7 @@ interface IUseCartStore {
 
 	setCart: (cart: ICart[]) => void;
 	addCart: (product: ICart) => void;
+	removeCart: (productId: ICart) => void;
 }
 
 /**
@@ -29,5 +31,11 @@ export const useCartStore = create<IUseCartStore>()(
 
 		setCart: (cart) => set({ cart }),
 		addCart: (product) => set((state) => ({ cart: [...state.cart, product] })),
+		removeCart: (deletingProduct) =>
+			set((state) => ({
+				cart: state.cart.filter(
+					(product) => product.product_id !== deletingProduct.product_id,
+				),
+			})),
 	})),
 );
