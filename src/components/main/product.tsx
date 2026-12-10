@@ -2,6 +2,8 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { useState } from 'react';
 
+import { useCartStore } from '@/store/cart';
+
 import { useAuthStore } from '@/hooks/store/useAuthStore';
 
 import { addProductInCart } from '@/api/cart/addProductInCart';
@@ -11,6 +13,7 @@ import { IProduct } from '@/types/product';
 import { Notification } from '@/components/notification';
 import { Button } from '@/components/button';
 
+
 /**
  * Карточка товара с изображением, названием, ценой и кнопками покупки.
  *
@@ -18,10 +21,15 @@ import { Button } from '@/components/button';
  * @returns {JSX.Element} Компонент карточки товара
  */
 
-const Product = ({ id, name, price, thumbnail }: IProduct) => {
+export const Product = ({ id, name, price, thumbnail }: IProduct) => {
 	const [loadingAddingCart, setLoadingAddingCart] = useState(false);
 
 	const user = useAuthStore((state) => state.user);
+	const addCart = useCartStore((state) => state.addCart);
+
+	const isInCart = useCartStore((state) =>
+		state.cart.some((product) => product.product_id === id),
+	);
 
 	const handleAddProductInCart = async () => {
 		if (!user) {
@@ -36,7 +44,9 @@ const Product = ({ id, name, price, thumbnail }: IProduct) => {
 		try {
 			setLoadingAddingCart(true);
 
-			await addProductInCart(id, user?.id);
+			const { cartProduct } = await addProductInCart(user.id, id);
+
+			addCart(cartProduct);
 
 			Notification({
 				type: 'success',
@@ -76,15 +86,14 @@ const Product = ({ id, name, price, thumbnail }: IProduct) => {
 			</data>
 
 			<div className='relative z-10 flex w-full flex-1 gap-2'>
-				<Button onClick={handleAddProductInCart} disabled={loadingAddingCart}>
-					{!loadingAddingCart ? 'В корзину' : 'Загрузка'}
-				</Button>
-				<Button className='cursor-not-allowed!' disabled>
-					Купить сразу
-				</Button>
+				{isInCart ? (
+					<Button className='bg-red-600'>Удалить из корзины</Button>
+				) : (
+					<Button onClick={handleAddProductInCart} disabled={loadingAddingCart}>
+						{!loadingAddingCart ? 'В корзину' : 'Загрузка'}
+					</Button>
+				)}
 			</div>
 		</div>
 	);
 };
-
-export default Product;

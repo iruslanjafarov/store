@@ -32,8 +32,6 @@ interface IStore {
  * @returns {IStore} Состояние хранилища и методы управления данными
  */
 
-//TODO: Добавить Devtools
-
 const useStore = create<IStore>()(
 	devtools((set) => ({
 		products: [],
