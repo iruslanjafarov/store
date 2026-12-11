@@ -13,7 +13,7 @@ import { createClient } from '@/utils/supabase/client';
  * и синхронизирует полученные данные с глобальным хранилищем Zustand.
  *
  * Если пользователь не авторизован, очищает корзину.
- * 
+ *
  * @returns {{ loading: boolean }} Состояние загрузки товара
  */
 
@@ -39,7 +39,7 @@ export const useCart = () => {
 
 				const { data: cart, error } = await createClient()
 					.from('cart')
-					.select('*')
+					.select(`*, product:products (*)`)
 					.eq('user_id', user?.id);
 
 				if (error) {

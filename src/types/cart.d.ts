@@ -1,3 +1,5 @@
+import { IProduct } from './product';
+
 /**
  * Интерфейс записи товара в корзине пользователя.
  *
@@ -12,4 +14,5 @@ export interface ICart {
 	user_id: number;
 	product_id: number;
 	quantity: number;
+	product: IProduct;
 }
