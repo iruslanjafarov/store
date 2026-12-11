@@ -17,7 +17,7 @@ import useStore from '@/store/store';
 export const useProduct = (id: string) => {
 	const [loading, setLoading] = useState<boolean>(false);
 
-	const setProduct = useStore(state => state.setProduct);
+	const setProduct = useStore((state) => state.setProduct);
 
 	useEffect(() => {
 		const fetchData = async () => {
@@ -25,11 +25,7 @@ export const useProduct = (id: string) => {
 
 			const { data: product, error } = await supabase()
 				?.from('products')
-				?.select(
-					`*, category:categories (
-          name
-          )`,
-				)
+				?.select(`*, category:categories (name)`)
 				.eq('id', id)
 				.single();
 

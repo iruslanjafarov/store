@@ -1,13 +1,20 @@
 'use client';
 
+// Тестовый компонент: JSDoc, Sort Imports!
+
 import { Button } from '@/components/button';
 import { Container } from '@/components/container';
 import { Icon } from '@/components/icon';
 import { Input } from '@/components/input';
+import { useCart } from '@/hooks/cart/useCart';
+import { useCartStore } from '@/store/cart';
 import Image from 'next/image';
 import { useForm } from 'react-hook-form';
 
 const Cart = () => {
+	const cart = useCartStore((state) => state.cart);
+	const { loading: loadingCart } = useCart();
+
 	const { register } = useForm({
 		defaultValues: {
 			test: 0,
@@ -18,7 +25,7 @@ const Cart = () => {
 		<Container className='max-w-250! my-12'>
 			<h1 className='text-2xl underline'>Корзина</h1>
 			<div className='flex flex-col items-center gap-3 mt-5'>
-				{Array.from({ length: 5 }).map((_, index) => (
+				{cart.map((product, index) => (
 					<div
 						key={index}
 						className='w-full px-1 py-3 border border-gray-300 rounded-xl'
