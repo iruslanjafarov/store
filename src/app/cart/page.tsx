@@ -127,7 +127,7 @@ const Cart = () => {
 			) : (
 				<div className='text-center'>Ваша корзина пуста</div>
 			)}
-			<div className='w-full flex flex-col'>
+			{!!cart.length && (<div className='w-full flex flex-col'>
 				<div className='flex justify-between items-center py-4'>
 					<div className=''>Итого</div>
 					<data className='pointer-events-none relative z-10'>
@@ -143,7 +143,7 @@ const Cart = () => {
 					Доступные способы и время доставки можно выбрать при оформлении
 					заказа.
 				</p>
-			</div>
+			</div>)}
 		</Container>
 	);
 };
